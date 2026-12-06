@@ -1,0 +1,23 @@
+{
+  "name": "service-usage-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Morning dashboard for 30 days of service usage data (Node + React).",
+  "workspaces": [
+    "client"
+  ],
+  "scripts": {
+    "start": "npm install --no-audit --no-fund && npm run build && node server/index.js",
+    "build": "npm run build -w client",
+    "serve": "node server/index.js",
+    "dev": "node --watch server/index.js & npm run dev -w client",
+    "test": "node --test server/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
